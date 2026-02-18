@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地球爆炸粒子效果</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js CDN -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- 摄像头预览 -->
+    <div class="camera-container">
+        <video id="camera-video" class="camera-video" autoplay playsinline></video>
+        <canvas id="camera-canvas" class="camera-canvas"></canvas>
+        <div class="camera-status" id="camera-status">手势识别: 未启动</div>
+        <button id="toggle-camera-btn" class="btn btn-camera">启用手势识别</button>
+    </div>
+    
+    <!-- 3D 画布容器 -->
+    <div id="canvas-container"></div>
+    
+    <!-- 顶部标题 -->
+    <header class="header">
+        <h1 class="title">地球爆炸粒子效果</h1>
+        <p class="subtitle">点击地球触发爆炸 / 滚轮控制扩散 / 左右滑动调速</p>
+    </header>
+
+
+    <div id="control-panel" class="control-panel">
+        <div class="control-group">
+            <label for="particle-count">粒子数量</label>
+            <input type="range" id="particle-count" min="2000" max="8000" value="5000" step="500">
+            <span id="particle-count-value" class="value">5000</span>
+        </div>
+
+        <div class="control-group">
+            <label for="explode-force">爆炸强度</label>
+            <input type="range" id="explode-force" min="50" max="300" value="150" step="10">
+            <span id="explode-force-value" class="value">150</span>
+        </div>
+
+        <div class="control-group">
+            <label for="rotation-speed">旋转速度</label>
+            <input type="range" id="rotation-speed" min="0" max="0.01" value="0.002" step="0.001">
+            <span id="rotation-speed-value" class="value">0.002</span>
+        </div>
+
+        <div class="control-buttons">
+            <button id="reset-btn" class="btn btn-primary">重置</button>
+            <button id="toggle-rotation-btn" class="btn btn-rotation-playing">暂停旋转</button>
+            <button id="volcano-btn" class="btn btn-volcano-stopped">火山喷发</button>
+        </div>
+    </div>
+    
+    <!-- WebGL 不支持提示 -->
+    <div id="webgl-warning" class="webgl-warning hidden">
+        <p>您的浏览器不支持 WebGL，无法显示3D效果</p>
+    </div>
+
+    <!-- 主逻辑入口 -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
